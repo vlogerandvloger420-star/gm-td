@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #050505;
+  --color-bg-secondary: #0B0B0B;
+  --color-accent-primary: #6D28FF;
+  --color-glow-primary: #A855F7;
+  --color-glow-secondary: #7C3AED;
+  --color-metallic: #D1D5DB;
+  
+  --font-space: var(--font-space-grotesk), sans-serif;
+  --font-sora: var(--font-sora), sans-serif;
+  --font-manrope: var(--font-manrope), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+  
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@layer base {
+  :root {
+    --background: #050505;
+    --foreground: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: auto; /* Handled by Lenis smooth scrolling */
+    background-color: #050505;
+    color: #ffffff;
+  }
+
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: var(--font-inter), sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1a1a2e;
+    border-radius: 4px;
+    border: 2px solid #050505;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6D28FF;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism */
+  .glass-card {
+    background: rgba(11, 11, 11, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+  }
+
+  .glass-card-glow {
+    background: rgba(11, 11, 11, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(109, 40, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(109, 40, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-card-glow:hover {
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow: 0 0 30px rgba(109, 40, 255, 0.25);
+    transform: translateY(-4px);
+  }
+
+  /* Premium Text Glowing */
+  .glow-text-purple {
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+  }
+  
+  .glow-text-silver {
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  }
+
+  /* Ambient Blur Backgrounds */
+  .ambient-glow-purple {
+    background: radial-gradient(circle, rgba(109, 40, 255, 0.15) 0%, rgba(0,0,0,0) 70%);
+    filter: blur(40px);
+  }
+  
+  .ambient-glow-violet {
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(0,0,0,0) 70%);
+    filter: blur(40px);
+  }
+
+  /* Premium Border Glows */
+  .border-glow-hover {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .border-glow-hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.01));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: background 0.3s;
+  }
+
+  .border-glow-hover:hover::after {
+    background: linear-gradient(to bottom, rgba(168, 85, 247, 0.6), rgba(109, 40, 255, 0.1));
+  }
+
+  /* Magnetic button hover style */
+  .btn-premium {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #6D28FF 0%, #7C3AED 100%);
+    color: #ffffff;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(109, 40, 255, 0.3);
+  }
+
+  .btn-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #A855F7 0%, #6D28FF 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  .btn-premium:hover {
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+    transform: scale(1.02);
+  }
+
+  .btn-premium:hover::before {
+    opacity: 1;
+  }
+
+  .btn-premium > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Floating Animation keyframes */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Smooth pin helper */
+.pin-spacer {
+  background-color: #050505 !important;
+}
+
